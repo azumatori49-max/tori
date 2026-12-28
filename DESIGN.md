@@ -250,3 +250,21 @@ npm run check:visual         # 3. 10 画面 × 3 幅を撮影し実測(BASE_URL 
 4. `npm run lint:design` と `npm run check:visual` を通す。
 
 画面側のコードに新しい値を直接書いてはいけない。
+
+## 12. 参考リンク(未確認)
+
+UI コンポーネントや表現の参考として記録しているサイト。**内容は未確認**で、採用を決めたものではない。
+
+| 名前 | URL |
+| --- | --- |
+| affectUI | http://affectui.com |
+| evilcharts | http://evilcharts.com |
+| beui | http://beui.dev |
+| uiarc | http://uiarc.dev |
+| bencho | http://bencho.dev |
+| Libraries.dev | http://libraries.dev |
+| horizonx | http://horizonx.so |
+| transitions | http://transitions.dev |
+| boardui | http://boardui.com |
+
+ここから何かを取り入れるときは、コードをそのまま貼らない。間隔・角丸・文字サイズ・色を `design-tokens.json` の値に置き換え、§9 のビジュアルチェックを通してから使う(§2 の「数値の出典は 1 つ」を崩さないため)。

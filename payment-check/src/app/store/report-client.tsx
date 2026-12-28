@@ -76,59 +76,62 @@ export function StoreReportClient({
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-bold">{storeName} 日次報告</h1>
-          <p className="text-xs text-neutral-500">{userName}</p>
+    <div className="mx-auto max-w-narrow px-4 py-6">
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-title font-semibold">{storeName} 日次報告</h1>
+          <p className="text-caption text-neutral-500">{userName}</p>
         </div>
-        <button className="btn-outline" onClick={onLogout}>
+        <button
+          className="link inline-flex h-12 shrink-0 items-center"
+          onClick={onLogout}
+        >
           ログアウト
         </button>
       </div>
 
-      <div className="card mt-4 space-y-3 p-4">
+      <div className="card mt-4 space-y-4 p-4">
         {error && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
             {error}
           </p>
         )}
         {message && (
-          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          <p className="rounded-md bg-emerald-50 px-3 py-2 text-body text-emerald-700">
             {message}
           </p>
         )}
         <div>
-          <label className="mb-1 block text-xs font-medium text-neutral-600">
+          <label className="label">
             対象日
           </label>
           <input
             type="date"
-            className="input"
+            className="input input-lg"
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">
+            <label className="label">
               入金額（手動・円）
             </label>
             <input
               type="number"
-              className="input"
+              className="input input-lg"
               placeholder="例: 98000"
               value={deposit}
               onChange={(e) => setDeposit(e.target.value)}
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">
+            <label className="label">
               現金売上（手動・円）
             </label>
             <input
               type="number"
-              className="input"
+              className="input input-lg"
               placeholder="例: 100000"
               value={sales}
               onChange={(e) => setSales(e.target.value)}
@@ -136,39 +139,43 @@ export function StoreReportClient({
           </div>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-neutral-600">
+          <label className="label">
             コメント
           </label>
           <textarea
             rows={3}
-            className="input"
+            className="input input-lg"
             placeholder="本部への連絡事項"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-neutral-600">
+          <label className="label">
             写真（最大4枚・各300KBまで）
           </label>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-4">
             {photos.map((src, i) => (
               <div key={i} className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}
                   alt={`添付${i + 1}`}
-                  className="h-20 w-16 rounded-md border border-neutral-200 object-cover"
+                  className="h-20 w-16 rounded-sm border border-neutral-200 object-cover"
                 />
+                {/* 見た目は 24px の丸、タップ領域は 48px */}
                 <button
-                  className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-neutral-900 text-[10px] text-white"
+                  className="absolute -right-6 -top-6 flex h-12 w-12 items-center justify-center"
+                  aria-label={`添付${i + 1}を削除`}
                   onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))}
                 >
-                  ×
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-900 text-caption text-white">
+                    ×
+                  </span>
                 </button>
               </div>
             ))}
-            <label className="flex h-20 w-16 cursor-pointer items-center justify-center rounded-md border-2 border-dashed border-neutral-300 text-xl text-neutral-400 hover:border-neutral-500">
+            <label className="flex h-20 w-16 cursor-pointer items-center justify-center rounded-sm border-2 border-dashed border-neutral-300 text-title text-neutral-400 hover:border-neutral-500">
               +
               <input
                 type="file"
@@ -183,15 +190,15 @@ export function StoreReportClient({
             </label>
           </div>
         </div>
-        <button className="btn-primary w-full" disabled={pending} onClick={submit}>
+        <button className="btn-primary btn-lg w-full" disabled={pending} onClick={submit}>
           {pending ? "送信中..." : "報告を送信"}
         </button>
       </div>
 
-      <h2 className="mb-2 mt-6 text-sm font-bold">最近の報告</h2>
+      <h2 className="mb-2 mt-6 text-body-lg font-semibold">最近の報告</h2>
       <div className="card overflow-x-auto">
         {reports.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-neutral-400">
+          <p className="px-4 py-8 text-center text-body text-neutral-500">
             まだ報告がありません
           </p>
         ) : (
@@ -209,10 +216,10 @@ export function StoreReportClient({
               {reports.map((r) => (
                 <tr key={r.id} className="border-b border-neutral-100 last:border-0">
                   <td className="td">{r.date.replace(/-/g, "/")}</td>
-                  <td className="td text-right tabular-nums">
+                  <td className="td num">
                     {r.manual_deposit !== null ? yen(r.manual_deposit) : "—"}
                   </td>
-                  <td className="td text-right tabular-nums">
+                  <td className="td num">
                     {r.manual_sales !== null ? yen(r.manual_sales) : "—"}
                   </td>
                   <td className="td max-w-40 truncate text-neutral-500">

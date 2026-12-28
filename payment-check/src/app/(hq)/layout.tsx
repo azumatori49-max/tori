@@ -21,23 +21,24 @@ export default function HqLayout({
     <div className="min-h-screen">
       <DbWarningBanner />
       <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5">
-          <div className="flex min-w-0 items-center gap-5">
-            <Link
-              href="/dashboard"
-              className="flex shrink-0 items-center gap-2 font-bold text-neutral-900"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-900 text-xs text-white">
-                入
-              </span>
-              <span className="text-sm">入金確認システム</span>
-            </Link>
-            <NavLinks />
+        {/* lg 未満は 2 段 (1 段目: ロゴとユーザー / 2 段目: 横スクロールするナビ)、lg 以上は 48px の 1 段 */}
+        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 px-4 lg:flex-nowrap">
+          <Link
+            href="/dashboard"
+            className="flex h-12 shrink-0 items-center gap-2 font-semibold text-neutral-900"
+          >
+            <span className="flex h-6 w-6 items-center justify-center rounded-sm bg-neutral-900 text-caption text-white">
+              入
+            </span>
+            <span className="text-body">入金確認システム</span>
+          </Link>
+          <div className="lg:order-last">
+            <UserMenu name={session.name} />
           </div>
-          <UserMenu name={session.name} />
+          <NavLinks />
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-page px-4 py-6">{children}</main>
     </div>
   );
 }

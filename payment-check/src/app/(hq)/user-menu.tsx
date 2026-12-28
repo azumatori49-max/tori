@@ -17,21 +17,21 @@ export function UserMenu({ name }: { name: string }) {
     <div className="relative shrink-0">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-full border border-neutral-200 py-1 pl-1 pr-2.5 text-sm text-neutral-700 transition hover:bg-neutral-100"
+        className="flex h-8 items-center gap-2 rounded-full border border-neutral-200 pl-1 pr-3 text-body text-neutral-700 transition hover:bg-neutral-100"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-200 text-xs font-bold">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-caption font-semibold">
           {name.slice(0, 1)}
         </span>
-        <span className="max-w-32 truncate text-[13px]">{name}</span>
-        <span className="text-[10px] text-neutral-400">▾</span>
+        <span className="max-w-32 truncate">{name}</span>
+        <span className="text-caption text-neutral-500">▾</span>
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-20 mt-1 w-40 rounded-lg border border-neutral-200 bg-white py-1 shadow-lg">
+          <div className="absolute right-0 z-20 mt-1 w-40 rounded-md border border-neutral-200 bg-white py-1 shadow-lg">
             <button
               onClick={onLogout}
-              className="block w-full px-3 py-1.5 text-left text-sm text-neutral-700 hover:bg-neutral-100"
+              className="flex h-8 w-full items-center px-3 text-left text-body text-neutral-700 hover:bg-neutral-100"
             >
               ログアウト
             </button>

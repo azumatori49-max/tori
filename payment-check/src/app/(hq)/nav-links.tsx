@@ -16,7 +16,7 @@ const navItems = [
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-0.5 overflow-x-auto text-sm">
+    <nav className="order-last -mx-4 flex w-screen items-center gap-1 overflow-x-auto px-4 pb-2 lg:order-none lg:mx-0 lg:w-auto lg:min-w-0 lg:flex-1 lg:px-0 lg:pb-0">
       {navItems.map((item) => {
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
         return (
@@ -24,7 +24,7 @@ export function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] transition ${
+            className={`flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-body transition ${
               active
                 ? "bg-neutral-900 font-medium text-white"
                 : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"

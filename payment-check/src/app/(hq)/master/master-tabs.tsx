@@ -3,11 +3,11 @@ import Link from "next/link";
 export function MasterTabs({ active }: { active: "users" | "stores" }) {
   return (
     <div>
-      <h1 className="text-xl font-bold">マスタ管理</h1>
-      <div className="mt-3 flex gap-1">
+      <h1 className="text-title font-semibold">マスタ管理</h1>
+      <div className="mt-4 flex gap-1">
         <Link
           href="/master/users"
-          className={`rounded-lg px-3 py-1.5 text-sm transition ${
+          className={`flex h-8 items-center rounded-md px-3 text-body transition ${
             active === "users"
               ? "bg-neutral-200 font-medium text-neutral-900"
               : "text-neutral-500 hover:bg-neutral-100"
@@ -17,7 +17,7 @@ export function MasterTabs({ active }: { active: "users" | "stores" }) {
         </Link>
         <Link
           href="/master/stores"
-          className={`rounded-lg px-3 py-1.5 text-sm transition ${
+          className={`flex h-8 items-center rounded-md px-3 text-body transition ${
             active === "stores"
               ? "bg-neutral-200 font-medium text-neutral-900"
               : "text-neutral-500 hover:bg-neutral-100"

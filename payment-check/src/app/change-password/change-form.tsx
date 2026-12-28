@@ -46,14 +46,14 @@ export function ChangePasswordForm() {
     <>
       <form onSubmit={onSubmit} className="space-y-4">
         {error && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
             {error}
           </p>
         )}
         <div>
           <label
             htmlFor="password"
-            className="mb-1 block text-xs font-medium text-neutral-600"
+            className="label"
           >
             新しいパスワード
           </label>
@@ -63,16 +63,16 @@ export function ChangePasswordForm() {
             type="password"
             required
             autoComplete="new-password"
-            className="input"
+            className="input input-lg"
           />
-          <p className="mt-1 text-[11px] text-neutral-400">
+          <p className="helper">
             8 文字以上、英字と数字を含めること
           </p>
         </div>
         <div>
           <label
             htmlFor="confirm"
-            className="mb-1 block text-xs font-medium text-neutral-600"
+            className="label"
           >
             新しいパスワード（確認用）
           </label>
@@ -82,17 +82,17 @@ export function ChangePasswordForm() {
             type="password"
             required
             autoComplete="new-password"
-            className="input"
+            className="input input-lg"
           />
         </div>
-        <button type="submit" disabled={pending} className="btn-primary w-full">
+        <button type="submit" disabled={pending} className="btn-primary btn-lg w-full">
           {pending ? "変更中..." : "変更して続行"}
         </button>
       </form>
-      <div className="mt-4 text-center">
+      <div className="mt-2 text-center">
         <button
           onClick={onLogout}
-          className="text-xs text-neutral-500 underline hover:text-neutral-800"
+          className="link inline-flex h-12 items-center"
         >
           ログアウトする
         </button>

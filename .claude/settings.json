@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/payment-check/scripts/check-design-tokens.mjs\"; [ -f \"$f\" ] || exit 0; node \"$f\" --hook",
+            "timeout": 30,
+            "statusMessage": "Design Token lint"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -58,7 +58,7 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">CSV取込履歴</h1>
+        <h1 className="text-title font-semibold">CSV取込履歴</h1>
         <div className="relative">
           <button className="btn-primary" onClick={() => setNewMenu((v) => !v)}>
             新規取込 ▾
@@ -69,16 +69,16 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
                 className="fixed inset-0 z-10"
                 onClick={() => setNewMenu(false)}
               />
-              <div className="absolute right-0 z-20 mt-1 w-56 rounded-lg border border-neutral-200 bg-white py-1 shadow-lg">
+              <div className="absolute right-0 z-20 mt-1 w-56 rounded-md border border-neutral-200 bg-white py-1 shadow-lg">
                 <Link
                   href="/import/mf"
-                  className="block px-3 py-1.5 text-sm hover:bg-neutral-100"
+                  className="flex h-8 items-center px-3 text-body hover:bg-neutral-100"
                 >
                   MoneyForward入金CSV取込
                 </Link>
                 <Link
                   href="/import/pos"
-                  className="block px-3 py-1.5 text-sm hover:bg-neutral-100"
+                  className="flex h-8 items-center px-3 text-body hover:bg-neutral-100"
                 >
                   POS現金売上CSV取込
                 </Link>
@@ -89,7 +89,7 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
           {error}
         </p>
       )}
@@ -104,7 +104,7 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
           <button
             key={k}
             onClick={() => setTab(k)}
-            className={`rounded-lg px-3 py-1.5 text-sm transition ${
+            className={`flex h-8 items-center rounded-md px-3 text-body transition ${
               tab === k
                 ? "bg-neutral-200 font-medium text-neutral-900"
                 : "text-neutral-500 hover:bg-neutral-100"
@@ -117,7 +117,7 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
 
       <div className="card overflow-x-auto">
         {rows.length === 0 ? (
-          <p className="px-4 py-12 text-center text-sm text-neutral-400">
+          <p className="px-4 py-12 text-center text-body text-neutral-500">
             取込履歴はまだありません
           </p>
         ) : (
@@ -149,25 +149,25 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
                   <td className="td">
                     <StatusBadge row={row} />
                   </td>
-                  <td className="td text-right tabular-nums">{row.total_rows}</td>
-                  <td className="td text-right tabular-nums text-emerald-700">
+                  <td className="td num">{row.total_rows}</td>
+                  <td className="td num text-emerald-700">
                     {row.matched}
                   </td>
-                  <td className="td text-right tabular-nums">
+                  <td className="td num">
                     {row.dup_skipped}
                   </td>
-                  <td className="td text-right tabular-nums">{row.unmatched}</td>
+                  <td className="td num">{row.unmatched}</td>
                   <td className="td text-right">
-                    <div className="flex flex-wrap justify-end gap-1">
+                    <div className="flex justify-end gap-1">
                       <button
-                        className="btn-outline px-2 py-1 text-xs"
+                        className="btn-outline btn-sm"
                         onClick={() => setDetail(row)}
                       >
                         取込詳細
                       </button>
                       {row.status === "completed" && (
                         <button
-                          className="btn-outline border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
+                          className="btn-outline btn-sm border-red-200 text-red-600 hover:bg-red-50"
                           onClick={() => setRollbackTarget(row)}
                         >
                           取込取り消し
@@ -189,11 +189,11 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
           onClick={() => setDetail(null)}
         >
           <div
-            className="card w-full max-w-md p-5 shadow-2xl"
+            className="card w-full max-w-dialog p-6 shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="font-bold">取込詳細</h3>
-            <dl className="mt-3 space-y-1.5 text-sm">
+            <h3 className="text-body-lg font-semibold">取込詳細</h3>
+            <dl className="mt-3 space-y-2 text-body">
               {(
                 [
                   ["ファイル名", detail.file_name],
@@ -238,9 +238,9 @@ export function HistoryClient({ imports }: { imports: Row[] }) {
       {/* rollback確認 */}
       {rollbackTarget && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-md p-5 shadow-2xl">
-            <h3 className="font-bold">取込を取り消しますか？</h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          <div className="card w-full max-w-dialog p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">取込を取り消しますか？</h3>
+            <p className="mt-2 text-body text-neutral-600">
               {rollbackTarget.file_name} の取込で作成された行をすべて削除します。
               手動入力された daily_reports は影響を受けません。この操作は元に戻せません。
             </p>

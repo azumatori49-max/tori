@@ -1,0 +1,70 @@
+{
+  "$comment": "payment-check の Design Tokens の唯一の定義元。値の根拠は /DESIGN.md を参照。tailwind.config.ts・scripts/check-design-tokens.mjs・scripts/visual-check.mjs がこのファイルを読む。値を足す前に DESIGN.md の『トークンを増やす手順』に従うこと。",
+  "source": "IBM Carbon Design System (@carbon/layout 11.65.0, @carbon/type 11.73.0)",
+  "spacing": {
+    "0": "0px",
+    "px": "1px",
+    "0.5": "0.125rem",
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem"
+  },
+  "sizing": {
+    "5": "1.25rem",
+    "32": "8rem",
+    "40": "10rem",
+    "48": "12rem",
+    "56": "14rem",
+    "64": "16rem"
+  },
+  "container": {
+    "form": "24rem",
+    "dialog": "28rem",
+    "narrow": "42rem",
+    "page": "82rem"
+  },
+  "fontSize": {
+    "caption": ["0.75rem", "1rem"],
+    "body": ["0.875rem", "1.25rem"],
+    "body-lg": ["1rem", "1.5rem"],
+    "title": ["1.25rem", "1.75rem"],
+    "display": ["1.75rem", "2.25rem"]
+  },
+  "fontWeight": {
+    "normal": "400",
+    "medium": "500",
+    "semibold": "600"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "sm": "0.25rem",
+    "md": "0.5rem",
+    "full": "9999px"
+  },
+  "boxShadow": {
+    "none": "none",
+    "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+    "lg": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
+  },
+  "screens": {
+    "md": "672px",
+    "lg": "1056px",
+    "xlg": "1312px",
+    "max": "1584px"
+  },
+  "controlHeight": {
+    "xs": "1.5rem",
+    "sm": "2rem",
+    "md": "2.5rem",
+    "lg": "3rem"
+  },
+  "palettes": ["neutral", "red", "amber", "emerald", "sky", "violet"]
+}

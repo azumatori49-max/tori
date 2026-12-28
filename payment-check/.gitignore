@@ -5,3 +5,7 @@ data/
 *.db
 .env
 .env.local
+
+# design check output / tsc cache
+.design-check/
+*.tsbuildinfo

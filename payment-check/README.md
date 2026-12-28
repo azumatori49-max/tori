@@ -83,3 +83,14 @@ http://localhost:3000 を開くとログイン画面が表示されます。
 
 - CSVの文字コードはUTF-8 / Shift-JISを自動判定します
 - rollback（取込取り消し）はその取込で作成された行を削除する操作で、overwrite前のデータは自動復元されません
+
+## デザインガイドライン
+
+画面の間隔・角丸・文字サイズ・コンポーネントのサイズは `design-tokens.json`(IBM Carbon ベース)で一元管理しています。ルールは リポジトリ直下の [`DESIGN.md`](../DESIGN.md) を参照してください。
+
+```bash
+npm run lint:design    # トークン外の値を検出
+npm run check:visual   # 主要 10 画面 × 3 幅のスクリーンショットと実測(開発サーバー起動中に実行)
+```
+
+`check:visual` には Playwright が必要です(`npm i -D playwright && npx playwright install chromium`)。

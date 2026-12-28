@@ -83,9 +83,9 @@ export function GridClient({
     <div className="space-y-4">
       {/* 月・店舗切り替え */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1">
+        <div className="flex h-10 items-center gap-1 rounded-md border border-neutral-300 bg-white px-1">
           <button
-            className="rounded-md px-2.5 py-1 text-sm hover:bg-neutral-100"
+            className="flex h-8 items-center rounded-sm px-2 text-body hover:bg-neutral-100"
             onClick={() => nav(grid.store.id, shiftMonth(grid.month, -1))}
           >
             ‹ 前月
@@ -97,10 +97,10 @@ export function GridClient({
               if (/^\d{4}-\d{2}$/.test(e.target.value)) nav(grid.store.id, e.target.value);
             }}
             aria-label="表示する月"
-            className="rounded-md border-0 bg-transparent px-1 text-sm font-semibold outline-none"
+            className="h-8 rounded-sm border-0 bg-transparent px-1 text-body font-semibold outline-none"
           />
           <button
-            className="rounded-md px-2.5 py-1 text-sm hover:bg-neutral-100"
+            className="flex h-8 items-center rounded-sm px-2 text-body hover:bg-neutral-100"
             onClick={() => nav(grid.store.id, shiftMonth(grid.month, 1))}
           >
             翌月 ›
@@ -121,49 +121,49 @@ export function GridClient({
       </div>
 
       {!hasData && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800">
+        <p className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-body text-amber-800">
           {fmtMonth(grid.month)}
           の{grid.store.name}にはデータがありません。CSVを取り込むか、前月/翌月で他の月を確認してください。
         </p>
       )}
 
-      <div className="card overflow-x-auto">
+      <div className="card overflow-hidden">
         {/* ヘッダ */}
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-neutral-200 p-4">
           <div>
-            <h1 className="text-lg font-bold">
+            <h1 className="text-title font-semibold">
               {grid.store.name} — {fmtMonth(grid.month)}
             </h1>
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-body text-neutral-500">
               未確認: <strong className="text-neutral-900">{grid.unconfirmedCount}件</strong>
               {" / "}累積差額:{" "}
               <strong className="text-red-600">
                 {yen(grid.unconfirmedDiffTotal)}
               </strong>
             </p>
-            <p className="mt-1 text-xs text-neutral-400">
+            <p className="helper">
               ※確認したい日別行をクリックすると、写真・メモ・手動金額・本部レビューパネルを右に表示します。
             </p>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <div className="rounded-lg bg-amber-50 px-3 py-1.5 text-right text-xs">
-              <span className="mr-3">
+          <div className="flex w-full flex-col gap-2 md:w-auto md:items-end">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-md bg-amber-50 px-3 py-2 text-caption md:justify-end">
+              <span className="whitespace-nowrap">
                 口座入金{" "}
-                <strong className="text-sm">{yen(grid.totals.deposit)}</strong>
+                <strong className="text-body">{yen(grid.totals.deposit)}</strong>
               </span>
-              <span className="mr-3">
+              <span className="whitespace-nowrap">
                 POS売上{" "}
-                <strong className="text-sm">{yen(grid.totals.sales)}</strong>
+                <strong className="text-body">{yen(grid.totals.sales)}</strong>
               </span>
-              <span>
+              <span className="whitespace-nowrap">
                 差額合計{" "}
-                <strong className="text-sm text-red-600">
+                <strong className="text-body text-red-600">
                   {yen(grid.totals.diff)}
                 </strong>
               </span>
             </div>
             <button
-              className="btn-outline"
+              className="btn-outline w-full md:w-auto"
               disabled={grid.unconfirmedCount === 0}
               onClick={() => setBulkOpen(true)}
             >
@@ -173,6 +173,7 @@ export function GridClient({
         </div>
 
         {/* グリッド */}
+        <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="border-b border-neutral-200 bg-neutral-50">
             <tr>
@@ -204,14 +205,14 @@ export function GridClient({
                 >
                   <td className="td whitespace-nowrap">
                     <span className="font-medium">{row.day}日</span>
-                    <span className="ml-1 text-xs text-neutral-400">
+                    <span className="ml-1 text-caption text-neutral-500">
                       ({weekday(row.date)})
                     </span>
                   </td>
-                  <td className="td text-right tabular-nums">
+                  <td className="td num">
                     {row.deposit !== null ? yen(row.deposit) : "—"}
                   </td>
-                  <td className="td text-right tabular-nums">
+                  <td className="td num">
                     {row.sales !== null ? yen(row.sales) : "—"}
                   </td>
                   <td
@@ -255,8 +256,9 @@ export function GridClient({
             })}
           </tbody>
         </table>
+        </div>
 
-        <div className="border-t border-neutral-200 px-4 py-2 text-[11px] text-neutral-500">
+        <div className="border-t border-neutral-200 px-4 py-2 text-caption text-neutral-500">
           データ元アイコン凡例：
           <span className="badge mx-1 bg-emerald-100 text-emerald-700">CSV</span>
           = 自動取込
@@ -312,7 +314,7 @@ export function GridClient({
           <img
             src={photoView}
             alt="店舗報告写真"
-            className="max-h-full max-w-full rounded-lg bg-white"
+            className="max-h-full max-w-full rounded-md bg-white"
           />
         </div>
       )}
@@ -399,17 +401,17 @@ function DetailSheet({
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-black/30">
-      <div className="h-full w-full max-w-md overflow-y-auto bg-white shadow-2xl">
+      <div className="h-full w-full max-w-dialog overflow-y-auto bg-white shadow-lg">
         <div className="flex items-start justify-between border-b border-neutral-200 p-4">
           <div>
-            <h2 className="font-bold">{storeName}</h2>
-            <p className="text-xs text-neutral-500">{fmtDateJa(row.date)}</p>
+            <h2 className="text-body-lg font-semibold">{storeName}</h2>
+            <p className="text-caption text-neutral-500">{fmtDateJa(row.date)}</p>
           </div>
           <div className="flex items-center gap-1">
             <button
               onClick={onPrev}
               disabled={!onPrev}
-              className="rounded-lg px-2 py-1 text-sm text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
+              className="flex h-8 items-center rounded-md px-2 text-body text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
               title="前のデータがある日へ"
             >
               ‹ 前日
@@ -417,14 +419,14 @@ function DetailSheet({
             <button
               onClick={onNext}
               disabled={!onNext}
-              className="rounded-lg px-2 py-1 text-sm text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
+              className="flex h-8 items-center rounded-md px-2 text-body text-neutral-600 hover:bg-neutral-100 disabled:opacity-30"
               title="次のデータがある日へ"
             >
               翌日 ›
             </button>
             <button
               onClick={onClose}
-              className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+              className="icon-btn"
               aria-label="閉じる"
             >
               ×
@@ -434,21 +436,21 @@ function DetailSheet({
 
         <div className="space-y-4 p-4">
           {/* 金額内訳 */}
-          <div className="space-y-1 text-sm">
+          <div className="space-y-1 text-body">
             <div className="flex justify-between font-semibold">
               <span>口座入金（実効）</span>
               <span className="tabular-nums">
                 {row.deposit !== null ? yen(row.deposit) : "—"}
               </span>
             </div>
-            <div className="flex justify-between pl-3 text-xs text-neutral-500">
+            <div className="flex justify-between pl-3 text-caption text-neutral-500">
               <span>└ MF CSV</span>
               <span className="tabular-nums">
                 {row.depositCsv !== null ? yen(row.depositCsv) : "—"}
               </span>
             </div>
             {row.depositManual !== null && (
-              <div className="flex justify-between pl-3 text-xs text-neutral-500">
+              <div className="flex justify-between pl-3 text-caption text-neutral-500">
                 <span>└ 店舗手動</span>
                 <span className="tabular-nums">{yen(row.depositManual)}</span>
               </div>
@@ -459,14 +461,14 @@ function DetailSheet({
                 {row.sales !== null ? yen(row.sales) : "—"}
               </span>
             </div>
-            <div className="flex justify-between pl-3 text-xs text-neutral-500">
+            <div className="flex justify-between pl-3 text-caption text-neutral-500">
               <span>└ POS CSV</span>
               <span className="tabular-nums">
                 {row.salesCsv !== null ? yen(row.salesCsv) : "—"}
               </span>
             </div>
             {row.salesManual !== null && (
-              <div className="flex justify-between pl-3 text-xs text-neutral-500">
+              <div className="flex justify-between pl-3 text-caption text-neutral-500">
                 <span>└ 店舗手動</span>
                 <span className="tabular-nums">{yen(row.salesManual)}</span>
               </div>
@@ -479,7 +481,7 @@ function DetailSheet({
                 {row.diff !== null ? yen(row.diff) : "—"}
               </span>
             </div>
-            <div className="flex justify-between pt-1 text-xs text-neutral-500">
+            <div className="flex justify-between pt-1 text-caption text-neutral-500">
               <span>データ元</span>
               <SourceBadge source={row.source} />
             </div>
@@ -487,11 +489,11 @@ function DetailSheet({
 
           {/* 写真 */}
           <div>
-            <p className="mb-1 text-xs font-medium text-neutral-500">
+            <p className="mb-1 text-caption font-medium text-neutral-500">
               写真{photos !== null && `（${photos.length}枚）`}
             </p>
             {photos === null ? (
-              <p className="text-sm text-neutral-400">読み込み中...</p>
+              <p className="text-body text-neutral-500">読み込み中...</p>
             ) : photos.length > 0 ? (
               <>
                 <div className="flex gap-2">
@@ -502,47 +504,47 @@ function DetailSheet({
                       src={src}
                       alt={`店舗報告写真${i + 1}`}
                       onClick={() => onPhoto(src)}
-                      className="h-28 w-24 cursor-pointer rounded-md border border-neutral-200 object-cover"
+                      className="h-32 w-24 cursor-pointer rounded-sm border border-neutral-200 object-cover"
                     />
                   ))}
                 </div>
-                <p className="mt-1 text-[11px] text-neutral-400">
+                <p className="helper">
                   ※写真をクリックで拡大
                 </p>
               </>
             ) : (
-              <p className="text-sm text-neutral-400">未添付</p>
+              <p className="text-body text-neutral-500">未添付</p>
             )}
           </div>
 
           {/* 店舗コメント */}
           <div>
-            <p className="mb-1 text-xs font-medium text-neutral-500">
+            <p className="mb-1 text-caption font-medium text-neutral-500">
               店舗コメント
             </p>
             {row.report?.comment ? (
-              <p className="rounded-lg bg-neutral-100 px-3 py-2 text-sm">
+              <p className="rounded-md bg-neutral-100 px-3 py-2 text-body">
                 {row.report.comment}
               </p>
             ) : (
-              <p className="text-sm text-neutral-400">—</p>
+              <p className="text-body text-neutral-500">—</p>
             )}
           </div>
 
           {/* 本部レビュー */}
           <div className="border-t border-neutral-200 pt-3">
-            <p className="mb-2 text-sm font-bold">本部レビュー</p>
-            <p className="mb-1 text-xs font-medium text-neutral-500">
+            <p className="mb-2 text-body font-semibold">本部レビュー</p>
+            <p className="mb-1 text-caption font-medium text-neutral-500">
               確認ステータス
             </p>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-2">
               {statuses.map(([value, label]) => (
                 <button
                   key={value}
                   onClick={() => setStatus(value)}
-                  className={`rounded-lg border px-2 py-1.5 text-xs font-medium transition ${
+                  className={`h-8 rounded-md border px-2 text-body font-medium transition ${
                     status === value
-                      ? "border-blue-600 bg-blue-600 text-white"
+                      ? "border-neutral-900 bg-neutral-900 text-white"
                       : "border-neutral-300 bg-white text-neutral-600 hover:bg-neutral-50"
                   }`}
                 >
@@ -550,7 +552,7 @@ function DetailSheet({
                 </button>
               ))}
             </div>
-            <p className="mb-1 mt-3 text-xs font-medium text-neutral-500">
+            <p className="mb-1 mt-3 text-caption font-medium text-neutral-500">
               経理メモ
             </p>
             <textarea
@@ -560,7 +562,7 @@ function DetailSheet({
               className="input"
               placeholder="確認内容や対応記録"
             />
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="helper">
               メモは本部スタッフ間でのみ共有されます
             </p>
           </div>
@@ -568,7 +570,7 @@ function DetailSheet({
 
         <div className="sticky bottom-0 border-t border-neutral-200 bg-white p-4">
           {saveError && (
-            <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+            <p className="mb-2 rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
               {saveError}
             </p>
           )}
@@ -617,15 +619,15 @@ function BulkConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-      <div className="card w-full max-w-md p-5 shadow-2xl">
-        <h3 className="font-bold">未確認を一括で確認済にします</h3>
-        <p className="mt-2 text-sm text-neutral-600">
+      <div className="card w-full max-w-dialog p-6 shadow-lg">
+        <h3 className="text-body-lg font-semibold">未確認を一括で確認済にします</h3>
+        <p className="mt-2 text-body text-neutral-600">
           対象: <strong>{targets.length}件</strong>（
           {targets.map((t) => `${t.day}日`).join("、")}）
           <br />
           累積差額: <strong>{yen(grid.unconfirmedDiffTotal)}</strong>
         </p>
-        <p className="mb-1 mt-3 text-xs font-medium text-neutral-500">
+        <p className="mb-1 mt-3 text-caption font-medium text-neutral-500">
           メモ（任意・全件に同じメモが付きます）
         </p>
         <input

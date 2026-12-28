@@ -156,10 +156,10 @@ export function StoresClient({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="店舗名・コードで検索"
-          className="input w-56"
+          className="input md:w-56"
         />
         <select
-          className="input w-32"
+          className="input flex-1 md:w-32 md:flex-none"
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value)}
         >
@@ -171,7 +171,7 @@ export function StoresClient({
           ))}
         </select>
         <select
-          className="input w-32"
+          className="input flex-1 md:w-32 md:flex-none"
           value={stateFilter}
           onChange={(e) => setStateFilter(e.target.value)}
         >
@@ -179,8 +179,8 @@ export function StoresClient({
           <option value="active">有効</option>
           <option value="inactive">無効</option>
         </select>
-        <div className="ml-auto flex gap-2">
-          <button className="btn-outline" onClick={() => csvInput.current?.click()}>
+        <div className="flex w-full gap-2 md:ml-auto md:w-auto">
+          <button className="btn-outline flex-1 md:flex-none" onClick={() => csvInput.current?.click()}>
             CSV取込
           </button>
           <input
@@ -194,16 +194,16 @@ export function StoresClient({
               e.target.value = "";
             }}
           />
-          <button className="btn-primary" onClick={() => openEdit(null)}>
+          <button className="btn-primary flex-1 md:flex-none" onClick={() => openEdit(null)}>
             + 店舗を追加
           </button>
         </div>
       </div>
 
       {error && !edit && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
+        <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">{error}</p>
       )}
-      <p className="text-xs text-neutral-400">
+      <p className="text-caption text-neutral-500">
         CSV一括取込の列順: 店舗コード, 店舗名, エリア。登録済みのコードはスキップされます。
       </p>
 
@@ -239,15 +239,15 @@ export function StoresClient({
                   </span>
                 </td>
                 <td className="td text-right">
-                  <div className="flex flex-wrap justify-end gap-1">
+                  <div className="flex justify-end gap-1">
                     <button
-                      className="btn-outline px-2 py-1 text-xs"
+                      className="btn-outline btn-sm"
                       onClick={() => openEdit(store)}
                     >
                       編集
                     </button>
                     <button
-                      className="btn-outline px-2 py-1 text-xs"
+                      className="btn-outline btn-sm"
                       onClick={() =>
                         store.active === 1 ? setDeactivateTarget(store) : toggle(store)
                       }
@@ -264,9 +264,9 @@ export function StoresClient({
 
       {deactivateTarget && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-sm p-5 shadow-2xl">
-            <h3 className="font-bold">店舗を無効化しますか？</h3>
-            <p className="mt-2 text-sm text-neutral-600">
+          <div className="card w-full max-w-form p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">店舗を無効化しますか？</h3>
+            <p className="mt-2 text-body text-neutral-600">
               {deactivateTarget.name}（{deactivateTarget.code}）を無効にすると、月次グリッドやダッシュボード、CSV取込の対象から外れます。データは保持され、いつでも有効化に戻せます。
             </p>
             <div className="mt-4 flex justify-end gap-2">
@@ -283,9 +283,9 @@ export function StoresClient({
 
       {csvResult && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-sm p-5 shadow-2xl">
-            <h3 className="font-bold">店舗CSV取込の結果</h3>
-            <p className="mt-2 text-sm text-neutral-600">
+          <div className="card w-full max-w-form p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">店舗CSV取込の結果</h3>
+            <p className="mt-2 text-body text-neutral-600">
               {csvResult.imported}件追加 / {csvResult.skipped}件スキップ
               {csvResult.skipped > 0 &&
                 "（コードや店舗名の不足、登録済みコードの行はスキップされます）"}
@@ -301,26 +301,26 @@ export function StoresClient({
 
       {edit && (
         <div className="fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-black/40 p-4 py-10">
-          <div className="card w-full max-w-md p-5 shadow-2xl">
+          <div className="card w-full max-w-dialog p-6 shadow-lg">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold">
+              <h3 className="text-body-lg font-semibold">
                 {edit.id ? "店舗を編集" : "店舗を追加"}
               </h3>
               <button
-                className="text-neutral-400 hover:text-neutral-700"
+                className="icon-btn"
                 onClick={() => setEdit(null)}
               >
                 ×
               </button>
             </div>
             {error && (
-              <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+              <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
                 {error}
               </p>
             )}
             <div className="mt-3 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-600">
+                <label className="label">
                   店舗コード *
                 </label>
                 <input
@@ -328,12 +328,12 @@ export function StoresClient({
                   value={edit.code}
                   onChange={(e) => setEdit({ ...edit, code: e.target.value })}
                 />
-                <p className="mt-0.5 text-[11px] text-neutral-400">
+                <p className="helper">
                   英数字 + - / _、最大 32 文字、重複不可
                 </p>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-600">
+                <label className="label">
                   店舗名 *
                 </label>
                 <input
@@ -343,7 +343,7 @@ export function StoresClient({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-600">
+                <label className="label">
                   エリア
                 </label>
                 <input
@@ -354,7 +354,7 @@ export function StoresClient({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-600">
+                  <label className="label">
                     MF 主コード
                   </label>
                   <input
@@ -366,7 +366,7 @@ export function StoresClient({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-600">
+                  <label className="label">
                     POS 主コード
                   </label>
                   <input
@@ -378,10 +378,10 @@ export function StoresClient({
                   />
                 </div>
               </div>
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-caption text-neutral-500">
                 主コードは1つだけです。複数のコードを紐付けたいときは下の「副コード」を使ってください。
               </p>
-              <label className="flex items-center justify-between text-sm">
+              <label className="flex items-center justify-between text-body">
                 有効
                 <input
                   type="checkbox"
@@ -392,8 +392,8 @@ export function StoresClient({
               </label>
 
               <div className="border-t border-neutral-200 pt-3">
-                <p className="text-sm font-bold">副コード（1 店舗 N コード）</p>
-                <p className="mt-0.5 text-[11px] text-neutral-400">
+                <p className="text-body font-semibold">副コード（1 店舗 N コード）</p>
+                <p className="helper">
                   銀行や同じ店舗に複数の振込コードを使う場合などに、追加で紐付けられます。CSV
                   取込時にここに登録されたコードでも自動マッチします。
                 </p>
@@ -405,10 +405,10 @@ export function StoresClient({
                 ).map(([kind, label, value, setValue]) => (
                   <div key={kind} className="mt-2">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-medium text-neutral-600">
+                      <p className="text-caption font-medium text-neutral-600">
                         {label}
                       </p>
-                      <p className="text-[11px] text-neutral-400">
+                      <p className="text-caption text-neutral-500">
                         {edit[kind].length}件
                       </p>
                     </div>

@@ -197,16 +197,16 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs text-neutral-400">
+      <p className="text-caption text-neutral-500">
         <Link href="/dashboard" className="hover:underline">
           ダッシュボード
         </Link>{" "}
         › {L.crumb}
       </p>
-      <h1 className="text-xl font-bold">{L.title}</h1>
+      <h1 className="text-title font-semibold">{L.title}</h1>
 
       {/* ステップ表示 */}
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex items-center gap-2 text-body">
         {[
           [1, "ファイル選択"],
           [2, "プレビュー & マッピング"],
@@ -215,7 +215,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
           <div key={n} className="flex items-center gap-2">
             {i > 0 && <span className="h-px w-10 bg-neutral-300" />}
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-caption font-semibold ${
                 step >= (n as number)
                   ? "bg-emerald-600 text-white"
                   : "bg-neutral-200 text-neutral-500"
@@ -235,7 +235,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
           {error}
         </p>
       )}
@@ -251,17 +251,17 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
             if (f) onFile(f);
           }}
         >
-          <p className="text-sm font-medium">
+          <p className="text-body font-medium">
             CSVファイルをドロップ または クリックして選択
           </p>
-          <p className="text-xs text-neutral-400">
+          <p className="text-caption text-neutral-500">
             UTF-8 / Shift-JIS どちらのCSVも自動判定して読み込みます
           </p>
-          <div className="mt-4 w-full max-w-md rounded-lg bg-neutral-50 p-3 text-left text-xs text-neutral-500">
+          <div className="mt-4 w-full max-w-dialog rounded-md bg-neutral-50 p-3 text-left text-caption text-neutral-500">
             <p className="font-medium text-neutral-700">必要な列</p>
             <p className="mt-1">{L.hint}</p>
             <p className="mt-2 font-medium text-neutral-700">ヘッダ行の例</p>
-            <code className="mt-1 block rounded bg-white px-2 py-1 font-mono text-[11px] text-neutral-700">
+            <code className="mt-1 block rounded-sm bg-white px-2 py-1 font-mono text-caption text-neutral-700">
               {L.sampleHeader}
             </code>
             <p className="mt-2">
@@ -284,10 +284,10 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
       {step === 2 && file && (
         <>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex items-center gap-2 text-body">
               <div>
                 <p className="font-medium">{file.name}</p>
-                <p className="text-xs text-neutral-400">
+                <p className="text-caption text-neutral-500">
                   {file.size.toLocaleString()} B / {preview?.rowCount ?? "-"}行 /{" "}
                   {file.encoding}
                   {loading && (
@@ -310,13 +310,13 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
           {/* カラムマッピング */}
           <div className="card p-4">
-            <h3 className="mb-3 text-sm font-bold">カラムマッピング</h3>
+            <h3 className="mb-3 text-body font-semibold">カラムマッピング</h3>
             <div className="flex flex-wrap gap-6">
               {L.columns.map(([key, label]) => (
                 <div key={key}>
-                  <p className="mb-1 text-xs text-neutral-500">{label}</p>
+                  <p className="mb-1 text-caption text-neutral-500">{label}</p>
                   <select
-                    className="input w-44"
+                    className="input w-48"
                     value={mapping?.[key] ?? -1}
                     onChange={(e) =>
                       setMapping({ ...(mapping ?? {}), [key]: Number(e.target.value) })
@@ -333,7 +333,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
               ))}
             </div>
             {missingColumns.length > 0 && (
-              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+              <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-caption text-amber-800">
                 「{missingColumns.join("」「")}」が自動で選べませんでした。上の一覧から該当する列を選び、「マッピングを再適用」を押してください。
               </p>
             )}
@@ -348,7 +348,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
           {/* 取込モード */}
           <div className="card p-4">
-            <h3 className="mb-3 text-sm font-bold">取込モード</h3>
+            <h3 className="mb-3 text-body font-semibold">取込モード</h3>
             <label className="flex cursor-pointer items-start gap-2">
               <input
                 type="checkbox"
@@ -359,9 +359,9 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
                 }}
                 className="mt-0.5 h-4 w-4"
               />
-              <span className="text-sm">
+              <span className="text-body">
                 既存の同日・同店舗データを上書きする
-                <span className="mt-0.5 block text-[11px] leading-relaxed text-neutral-400">
+                <span className="mt-0.5 block text-caption text-neutral-500">
                   {L.overwriteNote}
                   <br />
                   {L.normalNote}
@@ -373,8 +373,8 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
           {/* 店舗マッピング状況 */}
           {preview && c && (
             <div className="card p-4">
-              <h3 className="mb-3 text-sm font-bold">店舗マッピング状況</h3>
-              <div className="flex flex-wrap gap-1.5">
+              <h3 className="mb-3 text-body font-semibold">店舗マッピング状況</h3>
+              <div className="flex flex-wrap gap-2">
                 <span className="badge bg-emerald-100 text-emerald-700">
                   {kind === "mf" ? "特定済み" : "取込対象"} {c.ok + (overwrite ? c.overwrite : 0)}件
                 </span>
@@ -407,7 +407,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
               {kind === "mf" && preview.unmatchedCodes.length > 0 && (
                 <div className="mt-3">
-                  <p className="mb-2 text-xs text-neutral-500">
+                  <p className="mb-2 text-caption text-neutral-500">
                     未特定の店舗コードを店舗にマッピングできます。保存すると
                     store_csv_codes に学習され、次回以降は自動マッチします（1
                     店舗に複数店舗コードを紐付け可）。
@@ -415,9 +415,9 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
                   {preview.unmatchedCodes.map((code) => (
                     <div
                       key={code}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"
+                      className="flex items-center justify-between gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2"
                     >
-                      <span className="text-sm font-medium">{code}</span>
+                      <span className="text-body font-medium">{code}</span>
                       <select
                         className="input w-48"
                         value={assignments[code] ?? ""}
@@ -435,7 +435,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
                 </div>
               )}
               {kind === "pos" && preview.unmatchedCodes.length > 0 && (
-                <p className="mt-2 text-xs text-neutral-500">
+                <p className="mt-2 text-caption text-neutral-500">
                   未登録の店舗コード: {preview.unmatchedCodes.join(", ")} →
                   取込対象から除外されます
                 </p>
@@ -447,12 +447,12 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
           {preview && (
             <div className="card overflow-x-auto">
               <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
-                <h3 className="text-sm font-bold">
+                <h3 className="text-body font-semibold">
                   プレビュー（{showAll ? `全${preview.rows.length}行` : "先頭10行"}）
                 </h3>
                 {preview.rows.length > 10 && (
                   <button
-                    className="text-xs text-neutral-500 underline hover:text-neutral-900"
+                    className="link"
                     onClick={() => setShowAll((v) => !v)}
                   >
                     {showAll ? "先頭10行のみ表示" : `全${preview.rows.length}行を表示`}
@@ -532,7 +532,7 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
             </button>
             <div className="flex items-center gap-3">
               {!loading && importCount === 0 && preview && (
-                <span className="text-xs text-neutral-500">
+                <span className="text-caption text-neutral-500">
                   取込対象の行がありません
                 </span>
               )}
@@ -559,11 +559,11 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
       {step === 3 && result && (
         <div className="card flex flex-col items-center gap-3 p-12">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-body font-semibold text-emerald-700">
             完了
           </span>
-          <p className="font-bold">取込が完了しました</p>
-          <p className="text-sm text-neutral-500">
+          <p className="font-semibold">取込が完了しました</p>
+          <p className="text-body text-neutral-500">
             取込 {result.imported}件
             {result.overwritten > 0 && ` / 上書き ${result.overwritten}件`}
           </p>
@@ -591,9 +591,9 @@ export function ImportWizard({ kind }: { kind: "mf" | "pos" }) {
 
       {confirmAssign && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-sm p-5 shadow-2xl">
-            <h3 className="font-bold">マッピングを上書きしますか?</h3>
-            <p className="mt-2 text-sm text-neutral-600">
+          <div className="card w-full max-w-form p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">マッピングを上書きしますか?</h3>
+            <p className="mt-2 text-body text-neutral-600">
               コード「{confirmAssign.code}」の割当を
               <br />
               {confirmAssign.current} → <strong>{confirmAssign.next}</strong>{" "}

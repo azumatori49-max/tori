@@ -36,7 +36,7 @@ export default async function GridPage({
 
   if (!store) {
     return (
-      <p className="py-16 text-center text-sm text-neutral-400">
+      <p className="py-16 text-center text-body text-neutral-500">
         有効な店舗がありません。マスタ管理から店舗を追加してください。
       </p>
     );

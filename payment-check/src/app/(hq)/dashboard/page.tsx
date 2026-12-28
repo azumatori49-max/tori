@@ -27,7 +27,7 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       {/* CSV取込ステータス */}
       <section>
-        <h2 className="mb-2 text-xs font-medium text-neutral-500">
+        <h2 className="mb-2 text-body-lg font-semibold text-neutral-900">
           CSV取込ステータス
         </h2>
         <div className="space-y-2">
@@ -39,21 +39,21 @@ export default async function DashboardPage() {
           ).map(([label, ts, href]) => (
             <div
               key={label}
-              className={`flex items-center justify-between rounded-lg border px-4 py-2.5 ${
+              className={`flex items-center justify-between gap-4 rounded-md border px-4 py-3 ${
                 ts
                   ? "border-emerald-200 bg-emerald-50"
                   : "border-amber-200 bg-amber-50"
               }`}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-3">
                 <span
-                  className={`h-2 w-2 rounded-full ${ts ? "bg-emerald-500" : "bg-amber-500"}`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${ts ? "bg-emerald-500" : "bg-amber-500"}`}
                 />
                 <div>
-                  <p className="text-sm font-semibold text-neutral-900">
+                  <p className="truncate text-body font-semibold text-neutral-900">
                     {label}
                   </p>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-caption text-neutral-500">
                     {ts
                       ? `最終取込：${formatDateTime(ts)} ${daysAgo(ts)}`
                       : "未取込"}
@@ -69,37 +69,35 @@ export default async function DashboardPage() {
       </section>
 
       {/* サマリカード */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid auto-rows-fr grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="card border-emerald-200 bg-emerald-50/60 p-4">
-          <p className="text-2xl font-bold text-neutral-900">
+          <p className="text-display font-semibold text-neutral-900">
             {data.diffRows.length}件
           </p>
-          <p className="mt-1 text-xs text-neutral-500">差額あり（未確認）</p>
+          <p className="mt-1 text-caption text-neutral-500">差額あり（未確認）</p>
         </div>
         <div className="card border-amber-200 bg-amber-50/60 p-4">
-          <p className="text-2xl font-bold text-neutral-900">
+          <p className="text-display font-semibold text-neutral-900">
             {Math.max(data.missingCsvDays.mf, data.missingCsvDays.pos)}日分
           </p>
-          <p className="mt-1 text-xs text-neutral-500">
+          <p className="mt-1 text-caption text-neutral-500">
             CSV未取込（直近7日 / MF:{data.missingCsvDays.mf} POS:
             {data.missingCsvDays.pos}）
           </p>
         </div>
         <div className="card border-red-200 bg-red-50/60 p-4">
-          <p className="text-2xl font-bold text-neutral-900">
+          <p className="text-display font-semibold text-neutral-900">
             {data.noDepositStores.length}店舗
           </p>
-          <p className="mt-1 text-xs text-neutral-500">4日連続入金なし</p>
+          <p className="mt-1 text-caption text-neutral-500">4日連続入金なし</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs text-neutral-500">当月レビュー</p>
-          <p className="mt-1 text-lg font-bold text-neutral-900">
+          {/* 件数ではなく月名なので display ではなく title。狭い 2 列でも折り返さない */}
+          <p className="whitespace-nowrap text-title font-semibold text-neutral-900">
             {formatMonth(month)}
           </p>
-          <Link
-            href={`/grid?month=${month}`}
-            className="mt-1 block text-xs text-neutral-500 underline hover:text-neutral-800"
-          >
+          <p className="mt-1 text-caption text-neutral-500">当月レビュー</p>
+          <Link href={`/grid?month=${month}`} className="link mt-1 block">
             差額・確認状況をシートで確認
           </Link>
         </div>
@@ -107,18 +105,18 @@ export default async function DashboardPage() {
 
       {/* 差額あり（未確認） */}
       <section>
-        <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-neutral-900">
+        <h2 className="mb-2 flex flex-wrap items-center gap-2 text-body-lg font-semibold text-neutral-900">
           差額あり（未確認）
           <span className="badge border border-neutral-200 bg-white text-neutral-500">
             {data.diffRows.length}件
           </span>
-          <span className="text-xs font-normal text-neutral-400">
+          <span className="text-caption font-normal text-neutral-500">
             直近6か月分・日付の新しい順
           </span>
         </h2>
         <div className="card overflow-x-auto">
           {data.diffRows.length === 0 ? (
-            <p className="px-4 py-10 text-center text-sm text-neutral-400">
+            <p className="px-4 py-10 text-center text-body text-neutral-500">
               未確認の差額はありません
             </p>
           ) : (
@@ -127,7 +125,7 @@ export default async function DashboardPage() {
                 <tr>
                   <th className="th">店舗</th>
                   <th className="th">日付</th>
-                  <th className="th">差額</th>
+                  <th className="th text-right">差額</th>
                   <th className="th"></th>
                 </tr>
               </thead>
@@ -139,13 +137,13 @@ export default async function DashboardPage() {
                   >
                     <td className="td font-medium">{row.storeName}</td>
                     <td className="td">{formatDateSlash(row.date)}</td>
-                    <td className="td font-semibold text-red-600">
+                    <td className="td num font-semibold text-red-600">
                       {formatYen(row.diff)}
                     </td>
                     <td className="td text-right">
                       <Link
                         href={`/grid?store=${row.storeId}&month=${row.month}`}
-                        className="text-xs text-neutral-500 underline hover:text-neutral-900"
+                        className="link"
                       >
                         月次グリッドで確認 →
                       </Link>
@@ -160,12 +158,12 @@ export default async function DashboardPage() {
 
       {/* 4日連続入金なし */}
       <section>
-        <h2 className="mb-2 text-sm font-semibold text-neutral-900">
+        <h2 className="mb-2 text-body-lg font-semibold text-neutral-900">
           4日連続入金なし
         </h2>
         <div className="card overflow-x-auto">
           {data.noDepositStores.length === 0 ? (
-            <p className="px-4 py-10 text-center text-sm text-neutral-400">
+            <p className="px-4 py-10 text-center text-body text-neutral-500">
               該当する店舗はありません
             </p>
           ) : (
@@ -196,7 +194,7 @@ export default async function DashboardPage() {
                     <td className="td text-right">
                       <Link
                         href={`/grid?store=${row.storeId}&month=${row.month}`}
-                        className="text-xs text-neutral-500 underline hover:text-neutral-900"
+                        className="link"
                       >
                         月次グリッド →
                       </Link>

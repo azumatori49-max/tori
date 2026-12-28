@@ -78,7 +78,7 @@ export function UsersClient({
       <MasterTabs active="users" />
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
           {error}
         </p>
       )}
@@ -88,10 +88,10 @@ export function UsersClient({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="氏名・メールで検索"
-          className="input w-56"
+          className="input md:w-56"
         />
         <select
-          className="input w-32"
+          className="input flex-1 md:w-32 md:flex-none"
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
         >
@@ -100,7 +100,7 @@ export function UsersClient({
           <option value="store_staff">store_staff（店舗担当者）</option>
         </select>
         <select
-          className="input w-32"
+          className="input flex-1 md:w-32 md:flex-none"
           value={stateFilter}
           onChange={(e) => setStateFilter(e.target.value)}
         >
@@ -108,9 +108,9 @@ export function UsersClient({
           <option value="active">有効</option>
           <option value="inactive">無効</option>
         </select>
-        <div className="ml-auto flex gap-2">
+        <div className="flex w-full gap-2 md:ml-auto md:w-auto">
           <button
-            className="btn-outline"
+            className="btn-outline flex-1 md:flex-none"
             onClick={() => csvInput.current?.click()}
             title="列の順番: 氏名, メールアドレス, ロール(hq / store_staff), 店舗コード（store_staffの場合）"
           >
@@ -127,13 +127,13 @@ export function UsersClient({
               e.target.value = "";
             }}
           />
-          <button className="btn-primary" onClick={() => setAddOpen(true)}>
+          <button className="btn-primary flex-1 md:flex-none" onClick={() => setAddOpen(true)}>
             ユーザーを追加
           </button>
         </div>
       </div>
 
-      <p className="text-xs text-neutral-400">
+      <p className="text-caption text-neutral-500">
         CSV一括取込の列順: 氏名, メールアドレス, ロール（hq または store_staff）, 店舗コード（店舗担当者のみ）。初期パスワードは自動生成され、取込後に一覧表示されます。
       </p>
 
@@ -181,15 +181,15 @@ export function UsersClient({
                   {fmtDateTime(user.last_login_at)}
                 </td>
                 <td className="td text-right">
-                  <div className="flex flex-wrap justify-end gap-1">
+                  <div className="flex justify-end gap-1">
                     <button
-                      className="btn-outline px-2 py-1 text-xs"
+                      className="btn-outline btn-sm"
                       onClick={() => setResetTarget(user)}
                     >
                       パスワードリセット
                     </button>
                     <button
-                      className="btn-outline px-2 py-1 text-xs"
+                      className="btn-outline btn-sm"
                       onClick={async () => {
                         const data = await post({ action: "toggle", id: user.id });
                         if (data) router.refresh();
@@ -198,7 +198,7 @@ export function UsersClient({
                       {user.active === 1 ? "無効化" : "有効化"}
                     </button>
                     <button
-                      className="btn-outline border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
+                      className="btn-outline btn-sm border-red-200 text-red-600 hover:bg-red-50"
                       onClick={() => setDeleteTarget(user)}
                     >
                       削除
@@ -241,9 +241,9 @@ export function UsersClient({
 
       {deleteTarget && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-sm p-5 shadow-2xl">
-            <h3 className="font-bold">ユーザーを削除しますか？</h3>
-            <p className="mt-2 text-sm text-neutral-600">
+          <div className="card w-full max-w-form p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">ユーザーを削除しますか？</h3>
+            <p className="mt-2 text-body text-neutral-600">
               {deleteTarget.name}（{deleteTarget.email}）を削除します。この操作は元に戻せません。ログインだけ止めたい場合は「無効化」を使ってください。
             </p>
             <div className="mt-4 flex justify-end gap-2">
@@ -267,23 +267,23 @@ export function UsersClient({
 
       {csvResult && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-md p-5 shadow-2xl">
-            <h3 className="font-bold">ユーザーCSV取込の結果</h3>
-            <p className="mt-2 text-sm text-neutral-600">
+          <div className="card w-full max-w-dialog p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">ユーザーCSV取込の結果</h3>
+            <p className="mt-2 text-body text-neutral-600">
               {csvResult.imported}件追加 / {csvResult.skipped}件スキップ
               {csvResult.skipped > 0 &&
                 "（必須項目の不足、メールアドレスの重複、存在しない店舗コードの行はスキップされます）"}
             </p>
             {csvResult.created.length > 0 && (
               <>
-                <p className="mt-3 text-xs font-medium text-neutral-600">
+                <p className="mt-3 text-caption font-medium text-neutral-600">
                   初期パスワード（この画面でしか表示されません）
                 </p>
-                <div className="mt-1 max-h-60 overflow-y-auto rounded-lg bg-neutral-100 p-3 font-mono text-xs">
+                <div className="mt-1 max-h-64 overflow-y-auto rounded-md bg-neutral-100 p-3 font-mono text-caption">
                   {csvResult.created.map((c) => (
                     <div key={c.email} className="flex justify-between gap-3 py-0.5">
                       <span className="truncate">{c.email}</span>
-                      <span className="shrink-0 font-bold">{c.password}</span>
+                      <span className="shrink-0 font-semibold">{c.password}</span>
                     </div>
                   ))}
                 </div>
@@ -300,16 +300,16 @@ export function UsersClient({
 
       {issued && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="card w-full max-w-sm p-5 shadow-2xl">
-            <h3 className="font-bold">{issued.title}</h3>
-            <p className="mt-2 text-sm text-neutral-600">{issued.email}</p>
-            <p className="mt-2 rounded-lg bg-neutral-100 px-3 py-2 text-center font-mono text-lg font-bold tracking-wide">
+          <div className="card w-full max-w-form p-6 shadow-lg">
+            <h3 className="text-body-lg font-semibold">{issued.title}</h3>
+            <p className="mt-2 text-body text-neutral-600">{issued.email}</p>
+            <p className="mt-2 rounded-md bg-neutral-100 px-3 py-2 text-center font-mono text-title font-semibold">
               {issued.password}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-red-600">
+            <p className="mt-2 text-caption text-red-600">
               パスワードはこの画面でしか表示されません。閉じると二度と確認できません。本人へ伝えるまで、この画面を閉じないでください。
             </p>
-            <p className="mt-1 text-xs text-neutral-500">
+            <p className="mt-1 text-caption text-neutral-500">
               対象ユーザーは次回ログイン時にパスワードの変更が求められます。
             </p>
             <div className="mt-4 text-right">
@@ -368,24 +368,24 @@ function AddUserDialog({
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-      <div className="card w-full max-w-sm p-5 shadow-2xl">
+      <div className="card w-full max-w-form p-6 shadow-lg">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold">ユーザーを追加</h3>
-          <button className="text-neutral-400 hover:text-neutral-700" onClick={onClose}>
+          <h3 className="text-body-lg font-semibold">ユーザーを追加</h3>
+          <button className="icon-btn" onClick={onClose}>
             ×
           </button>
         </div>
-        <p className="mt-1 text-xs text-neutral-500">
+        <p className="mt-1 text-caption text-neutral-500">
           初期パスワードは指定するか、自動生成（14桁）します。どちらの場合も初回ログイン時に変更が強制されます。
         </p>
         {error && (
-          <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
             {error}
           </p>
         )}
         <div className="mt-3 space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">
+            <label className="label">
               氏名 *
             </label>
             <input
@@ -396,7 +396,7 @@ function AddUserDialog({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">
+            <label className="label">
               メールアドレス *
             </label>
             <input
@@ -408,7 +408,7 @@ function AddUserDialog({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-neutral-600">
+            <label className="label">
               ロール *
             </label>
             <select
@@ -422,7 +422,7 @@ function AddUserDialog({
           </div>
           {role === "store_staff" && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-neutral-600">
+              <label className="label">
                 担当店舗 *
               </label>
               <select
@@ -439,7 +439,7 @@ function AddUserDialog({
               </select>
             </div>
           )}
-          <label className="flex items-center gap-2 border-t border-neutral-200 pt-3 text-sm">
+          <label className="flex items-center gap-2 border-t border-neutral-200 pt-3 text-body">
             <input
               type="checkbox"
               checked={specify}
@@ -508,17 +508,17 @@ function ResetDialog({
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-      <div className="card w-full max-w-sm p-5 shadow-2xl">
-        <h3 className="font-bold">パスワードリセット</h3>
-        <p className="mt-1 text-sm text-neutral-600">
+      <div className="card w-full max-w-form p-6 shadow-lg">
+        <h3 className="text-body-lg font-semibold">パスワードリセット</h3>
+        <p className="mt-1 text-body text-neutral-600">
           {user.name}（{user.email}）のパスワードを再発行します。
         </p>
         {error && (
-          <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="mt-2 rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
             {error}
           </p>
         )}
-        <label className="mt-3 flex items-center gap-2 text-sm">
+        <label className="mt-3 flex items-center gap-2 text-body">
           <input
             type="checkbox"
             checked={specify}

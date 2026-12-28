@@ -46,14 +46,14 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p className="rounded-md bg-red-50 px-3 py-2 text-body text-red-600">
           {error}
         </p>
       )}
       <div>
         <label
           htmlFor="email"
-          className="mb-1 block text-xs font-medium text-neutral-600"
+          className="label"
         >
           メールアドレス
         </label>
@@ -64,13 +64,13 @@ export function LoginForm() {
           required
           autoComplete="email"
           placeholder="your@example.com"
-          className="input"
+          className="input input-lg"
         />
       </div>
       <div>
         <label
           htmlFor="password"
-          className="mb-1 block text-xs font-medium text-neutral-600"
+          className="label"
         >
           パスワード
         </label>
@@ -81,10 +81,10 @@ export function LoginForm() {
           required
           autoComplete="current-password"
           placeholder="••••••••"
-          className="input"
+          className="input input-lg"
         />
       </div>
-      <label className="flex items-center gap-2 text-sm text-neutral-700">
+      <label className="flex min-h-12 items-center gap-2 text-body text-neutral-700">
         <input
           type="checkbox"
           name="remember"
@@ -93,10 +93,10 @@ export function LoginForm() {
         />
         ログイン状態を保持する（30日間）
       </label>
-      <button type="submit" disabled={pending} className="btn-primary w-full">
+      <button type="submit" disabled={pending} className="btn-primary btn-lg w-full">
         {pending ? "確認中..." : "ログイン"}
       </button>
-      <p className="text-center text-[11px] text-neutral-400">
+      <p className="text-center text-caption text-neutral-500">
         ブラウザの「パスワードを保存」を使うと、次回から入力を省略できます
       </p>
     </form>

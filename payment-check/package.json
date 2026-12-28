@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "lint:design": "node scripts/check-design-tokens.mjs",
+    "check:visual": "node scripts/visual-check.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",
